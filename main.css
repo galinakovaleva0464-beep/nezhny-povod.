@@ -166,3 +166,10 @@ input[type=checkbox]{width:19px;height:19px;min-height:0;flex:none;margin-top:2p
 @media(max-aspect-ratio:9/10){#kitchenScene .mail span{right:50%;translate:40% 0}#kitchenScene .mail span:before,#kitchenScene .mail span:after{left:60%}}
 @media(min-aspect-ratio:9/10) and (max-aspect-ratio:13/10){.inside .city{color:#5d241b;text-shadow:0 1px 5px #ffe0af}.mail{--x:82%}}
 @media(max-width:365px){.enter{padding:0 16px;font-size:1.04rem}.invite p{font-size:.84rem}}
+
+/* Separate order preparation from the game. */
+.quickPrices{pointer-events:auto;min-height:44px;padding:8px 18px;font-size:.95rem;background:#fff2db;color:#57291b}
+.orderLabel{display:block;font-weight:700;margin:14px 0 6px}
+.orderDraft{box-sizing:border-box;width:100%;min-height:10rem;padding:12px;border:1px solid #d6a57d;border-radius:14px;background:#fff9ed;color:#47271d;font:inherit;resize:vertical}
+.orderChat{display:block;text-align:center;padding:11px 16px;margin:9px auto;border:1px solid #9a3650;border-radius:30px;color:#7a263e;text-decoration:underline;font-weight:700}
+.orderChat:focus-visible,.orderDraft:focus-visible{outline:2px solid #9a3650;outline-offset:3px}

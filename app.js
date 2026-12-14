@@ -9,6 +9,40 @@ const tastes=['Красный бархат','Молочная девочка','�
 const prices=['от 2 300 ₽/кг','от 1 300 ₽','250 ₽/шт.','350 ₽/шт.','2 200 ₽/шт.','от 2 600 ₽']
 const sizes=['10 см · 450–500 г','12 см · 600–650 г','14 см · около 1 кг']
 const cheese=['Нью-Йорк с клубникой','Шоколадный с шоколадной основой']
+// Add only the confectioner's confirmed business chat URL here.
+const orderContacts=[{label:'Открыть ВК',url:'https://vk.ru/id313605556'},{label:'Написать в Telegram',url:'https://t.me/GalinaKozhuhovskaya'},{label:'Открыть MAX',url:'https://max.ru/u/f9LHodD0cOI0NuBQKLUdHUiVrRkEiSKKqTXmTNwgQFnX0tr-fiR6OznfpbA'}]
+let orderDraft=''
+function makeOrderDraft(from){
+ const lines=['Здравствуйте! Хочу обсудить заказ в «Нежном поводе».']
+ if(from==='photo'){
+  const work=focusWork()
+  if(work)lines.push('Хочу торт, похожий на «'+work.name+'».')
+ }
+ if(from==='design'){
+  lines.push('Придуманное оформление: '+shapes[cake.shape]+', '+finishes[cake.finish]+'.')
+  if(tastes[cake.taste])lines.push('Начинка: '+tastes[cake.taste]+'.')
+  if(events[cake.when]&&cake.when)lines.push('Повод: '+events[cake.when]+'.')
+  if(cake.message.trim())lines.push('Надпись: '+cake.message.trim()+'.')
+  lines.push('Эскиз могу прикрепить к сообщению.')
+ }
+ if(from.startsWith('item')){
+  const name=products[Number(from.slice(4))]
+  if(name)lines.push('Интересует: '+name+'.')
+ }
+ lines.push('Дата получения: ','Гостей или порций: ','Дополнительные пожелания: ')
+ return lines.join('\n')
+}
+function orderView(){
+ const links=orderContacts.filter(c=>c.url).map(c=>'<a class="orderChat" href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.label)+'</a>').join('')
+ return heading('Обсудить заказ')+'<p>Проверь и дополни текст, затем скопируй его в сообщение Галине. Эскиз можно сохранить отдельно и прикрепить в чате.</p>'+
+ '<label class="orderLabel" for="orderDraft">Текст сообщения</label><textarea class="orderDraft" id="orderDraft" rows="8">'+esc(orderDraft)+'</textarea>'+
+ cta('copyOrder','Скопировать текст')+links+'<p class="note" id="orderStatus" role="status">Сайт не отправляет сообщение и не принимает оплату. Дату, декор и цену Галина подтвердит отдельно.</p>'
+}
+async function copyOrder(){
+ const field=$('#orderDraft'),status=$('#orderStatus')
+ try{await navigator.clipboard.writeText(field.value);status.textContent='Текст скопирован. Его можно вставить в чат.'}
+ catch{field.focus();field.select();status.textContent='Автокопирование недоступно. Текст выделен, его можно скопировать вручную.'}
+}
 const orn='<div class="ornament">'+icon('heart')+'</div>'
 const row=(go,label,symbol='',price='')=>'<button class="row" data-go="'+go+'">'+(symbol?icon(symbol):'')+'<span>'+label+'</span>'+(price?'<strong>'+price+'</strong>':'')+'<svg class="end"><use href="#back"/></svg></button>'
 const cta=(go='play',label='Собрать торт')=>'<button class="red wide" data-go="'+go+'">'+icon('star')+label+'</button>'
@@ -101,23 +135,24 @@ function item(n){
  if(n===1)details=sizes.map((x,i)=>row('size'+i,x,'',['1 300 ₽','1 700 ₽','2 300 ₽'][i])).join('')+'<p class="note">Вес зависит от начинки. Простое оформление, надпись и упаковка входят в цену. Сложный рисунок и дополнительный декор оплачиваются отдельно.</p>'
  if(n===5)details=cheese.map((x,i)=>'<div class="line"><span>'+x+'</span><strong>'+['2 600 ₽','2 800 ₽'][i]+'</strong></div>').join('')+'<p>Диаметр 19–20 см, вес около 1,5 кг. Хватит на 8–10 порций.</p>'
  if(n>=2)details+='<p>'+(n===2?'От 6 штук. Минимальный набор — 1 500 ₽. ':'')+'Декор и свежие ягоды оплачиваются отдельно.</p>'
- return heading(products[n])+'<p class="center signature">'+prices[n]+'</p>'+orn+productCard(n)+details+(n<2?cta('bake'+n,n===0?'Собрать торт':'Собрать бенто'):cta('ideas','Посмотреть идеи'))
+ return heading(products[n])+'<p class="center signature">'+prices[n]+'</p>'+orn+productCard(n)+details+(n<2?cta('bake'+n,n===0?'Собрать торт':'Собрать бенто'):cta('ideas','Посмотреть идеи'))+cta('orderItem','Обсудить этот десерт')
 }
 function renderView(k){
  if(k==='cards')return recipeIndex()
  if(k.startsWith('recipe'))return recipeDetail(+k.slice(6))
  if(k.startsWith('item'))return item(+k.slice(4))
  switch(k){
- case 'nav':return heading('В гостях у Кренделька')+row(inside.hidden?'inside':'outside',inside.hidden?'Войти в кондитерскую':'Вернуться во двор','home')+row('prices','Десерты и цены','cake')+row('flavors','Книга начинок','book')+row('works','Мои работы','image')+row('ideas','Альбом идей','star')+row('about','Обо мне','heart')+row('terms','Как играть','star')+cta()+'<div class="center"><button class="soft" data-go="pause">'+(world.classList.contains('paused')?'Включить анимацию':'Остановить анимацию')+'</button></div>'
- case 'prices':return heading('Десерты и цены')+['Торты','Бенто-торты','Капкейки','Трайфлы','Меренговый рулет','Чизкейки'].map((x,i)=>row('item'+i,x,'',prices[i])).join('')+'<p class="note">Здесь можно познакомиться с меню и придумать свой торт. Заявки и оплата в игре недоступны.</p>'+cta()
- case 'terms':return heading('Как играть')+orn+'<h3>Загляни в домик</h3><p>Нажми на Кренделька, чтобы получить подсказку. В «Моих работах» загляни в раздел «Эскизы». Там шесть готовых идей.</p><h3>Нарисуй свой торт</h3><p>Выбери повод, начинку и форму. Перетаскивай украшения, рисуй кремом и добавляй поздравления.</p><h3>Сделай подарок</h3><p>Нажми «Готово», чтобы сохранить рисунок. А кнопка «Намекнуть на подарок» сделает из него открытку.</p><p class="note">Это игра. Здесь нет отправки заявок или оплаты. Твои фото остаются на устройстве, пока ты сам не поделишься результатом.</p>'+cta()
- case 'about':return heading('Привет, я Галина!')+'<img class="portrait" src="galina.webp" alt="Галина Кожуховская в розовом фартуке с клубничкой">'+'<div class="about"><p>Я Галина Кожуховская, мама в декрете и домашний кондитер из Читы. Пеку на заказ с 2023 года.</p><p>Люблю придумывать торты для близких. Для мамы я испекла целую корзинку с грибами, а на первый день рождения дочки поселила на торте жирафика, львёнка и слоника.</p><p>Пеку с удовольствием, выбираю только качественные продукты. Беру немного заказов, потому что в каждый вкладываю душу.</p></div><p class="signature">Галина Кожуховская ♡</p>'+cta('prices','Выбрать десерт')
+ case 'order':return orderView()
+ case 'nav':return heading('В гостях у Кренделька')+row(inside.hidden?'inside':'outside',inside.hidden?'Войти в кондитерскую':'Вернуться во двор','home')+row('prices','Десерты и цены','cake')+row('flavors','Книга начинок','book')+row('works','Мои работы','image')+row('ideas','Альбом идей','star')+row('about','Обо мне','heart')+row('orderGeneral','Обсудить заказ','heart')+row('terms','Как играть','star')+cta()+'<div class="center"><button class="soft" data-go="pause">'+(world.classList.contains('paused')?'Включить анимацию':'Остановить анимацию')+'</button></div>'
+ case 'prices':return heading('Десерты и цены')+['Торты','Бенто-торты','Капкейки','Трайфлы','Меренговый рулет','Чизкейки'].map((x,i)=>row('item'+i,x,'',prices[i])).join('')+'<p class="note">Здесь можно выбрать десерт и подготовить сообщение Галине. Оплаты на сайте нет.</p>'+cta('orderGeneral','Обсудить заказ')
+ case 'terms':return heading('Как играть')+orn+'<h3>Загляни в домик</h3><p>Нажми на Кренделька, чтобы получить подсказку. В «Моих работах» загляни в раздел «Эскизы». Там шесть готовых идей.</p><h3>Нарисуй свой торт</h3><p>Выбери повод, начинку и форму. Перетаскивай украшения, рисуй кремом и добавляй поздравления.</p><h3>Сделай подарок</h3><p>Нажми «Готово», чтобы сохранить рисунок. А кнопка «Намекнуть на подарок» сделает из него открытку.</p><p class="note">Это игра. Можно подготовить текст и самостоятельно написать кондитеру. Сайт не отправляет сообщения, не принимает оплату и не загружает твои фото.</p>'+cta()
+ case 'about':return heading('Привет, я Галина!')+'<img class="portrait" src="galina.webp" alt="Галина Кожуховская в розовом фартуке с клубничкой">'+'<div class="about"><p>Я Галина Кожуховская, мама в декрете и домашний кондитер из Читы. Пеку на заказ с 2023 года.</p><p>Люблю придумывать торты для близких. Для мамы я испекла целую корзинку с грибами, а на первый день рождения дочки поселила на торте жирафика, львёнка и слоника.</p><p>Пеку с удовольствием, выбираю только качественные продукты. Беру немного заказов, потому что в каждый вкладываю душу.</p></div><p class="signature">Галина Кожуховская ♡</p>'+cta('prices','Выбрать десерт')+cta('orderGeneral','Написать Галине')
  case 'flavors':return heading('Книга начинок')+row('cards','Карточки всех вкусов','image')+'<p class="center note">Нажми на вкус с фото, чтобы рассмотреть разрез и узнать состав.</p>'+tastes.map((x,i)=>(i%7===0?'<h3>От '+(i===0?'2 300':'2 500')+' ₽ за кг</h3>':'')+bookRow(x,i)).join('')+'<p class="note">До 2 кг — индивидуальный расчёт. Декор оплачивается отдельно.</p><h3>Стоимость по запросу</h3>'+recipeCards.map((c,i)=>!c.product&&c.taste===undefined?previewRecipe(i):'').join('')
  case 'play':return builder()
  case 'works':return works()
  case 'photo':return workDetail()
  case 'ideas':return heading('Альбом идей')+albumTabs('ideas')+'<p class="center">Выбери эскиз Кренделька и укрась его по-своему.</p>'+templates()+'<p class="note center">Каждый эскиз можно изменить и сохранить как открытку.</p>'
- case 'done':return heading('Твой тортик готов!')+'<div class="finished"><canvas width="1140" height="840" id="finished"></canvas><p class="signature">'+esc(tastes[cake.taste])+'</p><p>'+esc(shapes[cake.shape])+' · '+esc(finishes[cake.finish])+'</p></div>'+cta('savePicture','Сохранить эскиз')+ '<button data-go="makeCard" class="outline wide">'+icon('gift')+'Намекнуть на подарок</button><div class="note center" id="resultStatus" role="status"></div><div class="center"><button data-go="edit" class="soft">Вернуться к торту</button></div>'
+ case 'done':return heading('Твой тортик готов!')+'<div class="finished"><canvas width="1140" height="840" id="finished"></canvas><p class="signature">'+esc(tastes[cake.taste])+'</p><p>'+esc(shapes[cake.shape])+' · '+esc(finishes[cake.finish])+'</p></div>'+cta('orderDesign','Обсудить этот торт')+cta('savePicture','Сохранить эскиз')+ '<button data-go="makeCard" class="outline wide">'+icon('gift')+'Намекнуть на подарок</button><div class="note center" id="resultStatus" role="status"></div><div class="center"><button data-go="edit" class="soft">Вернуться к торту</button></div>'
  }
 }
 let cardScroll=0
@@ -160,6 +195,11 @@ function go(k){
  if(k==='pause'){world.classList.toggle('paused');show('nav',true);return}
  if(k==='designed'){if(readyToSave())show('done');return}
  if(k==='savePicture'||k==='makeCard')return exportCake(k==='makeCard')
+ if(k==='copyOrder')return copyOrder()
+ if(['orderDesign','orderPhoto','orderGeneral','orderItem'].includes(k)){
+  orderDraft=makeOrderDraft(k==='orderDesign'?'design':k==='orderPhoto'?'photo':k==='orderItem'?current:'general')
+  return show('order')
+ }
  if(k==='edit')return $('.back').click()
  if(k.startsWith('taste')||k.startsWith('size')||k.startsWith('bake')){
   snapshot()

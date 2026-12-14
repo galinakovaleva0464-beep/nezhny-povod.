@@ -147,7 +147,7 @@ function workDetail(){
  const nav=list.length>1?'<div class="photoNav"><button class="tool" data-turn="-1" aria-label="Предыдущая работа">'+icon('back')+'</button><span>'+(idx+1)+' из '+list.length+'</span><button class="tool" data-turn="1" aria-label="Следующая работа">'+icon('back')+'</button></div>':''
  return heading(esc(x.name))+'<figure class="singleWork"><img src="'+photoSrc(x)+'" alt="'+esc(x.name)+'">'+nav+
  (x.detail?'<figcaption>'+esc(x.detail)+'</figcaption>':'')+'</figure>'+
- cta('play','Собрать свой торт')
+ cta('orderPhoto','Хочу похожий')+cta('play','Собрать свой торт')
 }
 function turnPhoto(step){
  const list=workList()
