@@ -99,7 +99,7 @@ function item(n){
  let details=''
  if(n===0)details='<p>Выбери одну из 14 начинок. Для тортов весом до 2 кг стоимость рассчитываю индивидуально. Декор оплачивается отдельно.</p>'+row('flavors','Все начинки','book')
  if(n===1)details=sizes.map((x,i)=>row('size'+i,x,'',['1 300 ₽','1 700 ₽','2 300 ₽'][i])).join('')+'<p class="note">Вес зависит от начинки. Простое оформление, надпись и упаковка входят в цену. Сложный рисунок и дополнительный декор оплачиваются отдельно.</p>'
- if(n===5)details=cheese.map((x,i)=>row('cheese'+i,x,'',['2 600 ₽','2 800 ₽'][i])).join('')+'<p>Диаметр 19–20 см, вес около 1,5 кг. Хватит на 8–10 порций.</p>'
+ if(n===5)details=cheese.map((x,i)=>'<div class="line"><span>'+x+'</span><strong>'+['2 600 ₽','2 800 ₽'][i]+'</strong></div>').join('')+'<p>Диаметр 19–20 см, вес около 1,5 кг. Хватит на 8–10 порций.</p>'
  if(n>=2)details+='<p>'+(n===2?'От 6 штук. Минимальный набор — 1 500 ₽. ':'')+'Декор и свежие ягоды оплачиваются отдельно.</p>'
  return heading(products[n])+'<p class="center signature">'+prices[n]+'</p>'+orn+details+(n<2?cta('bake'+n,n===0?'Собрать торт':'Собрать бенто'):cta('ideas','Посмотреть идеи'))
 }
@@ -152,7 +152,6 @@ function go(k){
   else cake.shape=k==='bake0'?0:5
   drawOn=false;tab=1;return show('play')
  }
- if(k.startsWith('cheese'))return show('ideas')
  show(k)
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;$('.bubble').hidden=true;go(b.dataset.go)})
