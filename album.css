@@ -1,0 +1,106 @@
+/* A little red, gold-tooled album on the kitchen floor. */
+.kittyBadge{display:inline-block;width:2.55em;aspect-ratio:1;flex:none;background:url(decor.webp) 99.8% 100%/610% 550% no-repeat;filter:drop-shadow(0 1px 1px #813d2433)}
+.albumCover{position:absolute;right:max(4vw,25px);bottom:max(5.2dvh,26px);transform:rotate(6deg);font:italic 500 clamp(.88rem,1.3vw,1.25rem)/1.2 Lit,Georgia,serif;color:#fff4d0;background:linear-gradient(115deg,#bf4555,#801f38);border:1px solid #692031;border-radius:6px 12px 12px 6px;padding:.39em .45em .39em 1em;text-shadow:0 1px 2px #4c0d12;box-shadow:inset 0 2px 3px #ffd4be80,inset 0 -3px 4px #5f172c55,0 2px 0 #71211f,0 5px 0 #ffe2af,0 6px 0 #cd9765,0 8px 0 #82283c,0 14px 14px #4e1b1599;transition:scale .18s,transform .3s}
+.albumCover:before{content:'';position:absolute;inset:0 auto 0 0;width:.7em;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#7a2033,#be5051,#711a27);border-right:1px solid #f5bc76;box-shadow:1px 1px 3px #57162982}
+.albumCover:after{content:'';position:absolute;left:1.55em;top:calc(100% + 3px);width:.82em;height:1.13em;background:linear-gradient(92deg,#b47836,#ffdc80,#dda850);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.coverFrame{display:flex;flex-direction:column;align-items:center;gap:.24em;justify-content:center;min-width:7.7em;padding:.35em .6em .56em;border:1px solid #f4c27e;border-radius:3px 8px 8px 3px}
+.coverFrame .kittyBadge{width:3.1em}
+.albumCover:is(:focus-visible,:hover){transform:translateY(-5px) rotate(1deg);scale:1.05}
+@media(max-width:620px){
+ .albumCover{font-size:.87rem;right:max(18px,5vw);bottom:max(30px,env(safe-area-inset-bottom))}
+ .albumCover:not([hidden])+.exit{left:max(19px,6vw);translate:0 0}
+}
+@media(max-height:500px){
+ .albumCover{right:18px;bottom:22px;font-size:.81rem}
+ .coverFrame{flex-direction:row;padding:.25em .6em}
+ .coverFrame .kittyBadge{width:2.3em}
+}
+.albumView{width:min(780px,95vw)}
+#newPhoto .uploaded{color:#425a32}
+button.kit{font-weight:500;justify-content:flex-start;text-align:left;border-radius:0}
+button.kit:hover{background:#ffefd6}
+button.kit:focus-visible{outline-offset:-3px}
+button.kit:after{content:'?';color:#983249;background:#fff9ed;font-weight:800;border:1px solid #e6baa0;border-radius:50%;min-width:24px;text-align:center;line-height:22px;margin-left:auto}
+.albumFilters{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:21px}
+.albumFilters .choice{margin:0;padding:9px 14px}
+.snapshots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;padding:12px 0 14px}
+.snapshot{padding:9px 9px 14px;display:flex;flex-direction:column;background:#fffef9;box-shadow:0 3px 9px #8c59432a,0 0 0 1px #ecd7ba;position:relative;align-self:start;transform:rotate(-1.3deg);transition:transform .24s;gap:12px;border-radius:4px;line-height:1.32}
+.snapshot:nth-child(2n){transform:rotate(1.6deg)}
+.snapshot:before{content:'';position:absolute;top:-8px;left:50%;width:40%;height:17px;background:#f0d7a1bd;transform:translateX(-50%) rotate(-4deg);box-shadow:0 1px 2px #81552112}
+.snapshot:nth-child(2n):before{transform:translateX(-50%) rotate(5deg);background:#fbb9b6b0}
+.snapshot:nth-child(3n):before{background:#d0d6a5bf}
+.snapshot img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.snapshot span{font:italic 500 1rem/1.35 Lit,Georgia,serif;color:#842d38;overflow-wrap:anywhere;max-width:100%}
+.snapshot:is(:hover,:focus-visible){transform:translateY(-4px) rotate(0)}
+.newAlbum{text-align:center;border-radius:18px;padding:16px;background:linear-gradient(150deg,#fff1dd,#ffe4d7)}
+.newAlbum .kittyBadge{width:110px}
+.newAlbum h3{margin-top:5px!important}
+.photoView{width:min(650px,95vw)}
+.photoView #heading{overflow-wrap:anywhere;font-size:clamp(1.45rem,5vw,1.92rem)}
+.singleWork{margin:0}
+.singleWork img{display:block;width:100%;height:auto;max-height:49dvh;object-fit:contain;touch-action:pan-y pinch-zoom;border-radius:19px}
+.singleWork figcaption{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+.photoNav{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--wine);font-weight:bold;margin-top:12px}
+.photoNav button:last-child svg{transform:rotate(180deg)}
+.changeGroup{margin:4px 0}
+.changeGroup select{font-size:.94rem;padding-left:8px;min-height:42px}
+.libRow div{min-width:0}
+@media(max-width:610px){
+ .snapshots{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 11px}
+ .albumView #page,.photoView #page{padding-inline:15px}
+ .snapshot{padding:6px 6px 12px;gap:8px}
+ .snapshot span{font-size:.93rem}
+ .albumFilters .choice{font-size:.9rem;padding:8px 12px}
+ .albumFilters{justify-content:flex-start}
+ .libRow:has(.changeGroup){display:grid;grid-template-columns:56px 1fr}
+ .libRow:has(.changeGroup) img{grid-row:1;width:56px;height:56px}
+ .libRow:has(.changeGroup) button{grid-column:2;margin:0;justify-self:start}
+}
+/* Help is visible on demand. No timers when someone is reading a suggestion. */
+.kitten:after{content:'?';position:absolute;top:5%;right:0;display:grid;place-items:center;width:1.69em;height:1.69em;background:#fff5da;border:2px solid #fff9eb;box-shadow:0 3px 8px #7629124f;border-radius:50% 50% 50% 6%;font:bold 1.07rem/1 Lit,serif;color:var(--wine);rotate:10deg}
+#gardenScene .kitten:after{right:-12px;top:-3%}
+.kitten[aria-expanded=true]:after{opacity:0}
+.bar>span{display:none}
+.bar .askCat{font-size:.94rem;width:auto;gap:5px;padding:3px 14px 3px 5px;height:43px;border-radius:24px;color:var(--wine);background:#fae8d5}
+.bar .askCat:hover,.bar .askCat[aria-expanded=true]{background:#f3dcc3}
+.editing .bar{position:relative}
+.editing .bar .askCat{margin-left:auto;margin-right:10px;font-size:0;width:42px;height:42px;padding:0;gap:0}
+.editing .askCat .kittyBadge{width:38px}
+.editing .askCat:after{content:'?';font:bold .92rem/1.2 Nun;position:absolute;right:63px;top:7px;background:#fff5da;border-radius:50%;width:17px;box-shadow:0 1px 3px #ae805740}
+.catTip{position:absolute;left:50%;transform:translateX(-50%);width:min(355px,calc(100% - 24px));border-radius:23px;background:linear-gradient(#fffdf4,#fff2dd);box-shadow:0 4px 0 #cf8e65,0 12px 26px #501b154a;z-index:9;border:1px solid #eed1a1;padding:9px 15px 14px;text-align:left;overflow-wrap:anywhere;overflow-y:auto;max-height:min(65dvh,390px);overscroll-behavior:contain}
+#panelHelp{top:calc(100% - 1px)}
+.editing #panelHelp{right:18px;left:auto;transform:none}
+.guideHead{display:flex;align-items:center;gap:8px;color:var(--wine);font:italic 500 1.08rem Lit,Georgia,serif}
+.catTip .guideHead .dismiss{margin-left:auto;width:36px;height:36px;background:#fae6d3;border-radius:50%}
+.catTip p{margin:6px 0 14px;line-height:1.38;color:#57291b}
+.tipActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.catTip .tipActions button{width:auto;height:auto;min-height:40px;padding:7px 12px;line-height:1.3;border-radius:25px;font-size:.94rem}
+.catTip .tipActions .doTip{color:white;background:var(--wine)}
+.catTip .tipActions .nextTip{color:var(--wine);background:#f7dfc7}
+.catTip .tipActions button:hover{filter:brightness(.95)}
+@media(max-width:850px),(max-height:480px){
+ .editing .bar .askCat{margin-right:5px}
+ .editing .askCat:after{right:52px;top:3px}
+ .editing .studioTitle{left:54px;right:96px}
+ .editing #panelHelp{left:50%;right:auto;transform:translateX(-50%)}
+}
+@media(max-width:400px){
+ .bar{padding-inline:11px}
+ .bar .askCat{padding-right:9px;font-size:.87rem}
+ .editing #page h2{font-size:1.14rem}
+ .editing .bar .askCat{width:36px;height:36px}
+}
+@media(max-height:480px){
+ .editing .bar .askCat{height:34px;width:34px}
+ .editing .askCat .kittyBadge{width:32px}
+ .editing .askCat:after{right:48px;top:2px}
+ .catTip{max-height:calc(100dvh - 100px)}
+}
+
+.finished{text-align:center}
+.finished canvas{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #e8ceb3}
+#resultStatus{margin-top:13px;font-weight:bold}
+.albumView .themes{gap:15px}
+.albumView .themes button{font:italic 500 1.08rem/1.35 Lit,Georgia,serif;color:#842d38}
+@media(max-width:600px){.albumView .themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.albumView .themes button{font-size:.94rem}}
+@media(max-width:370px){.buy svg{display:none}.buy{font-size:.94rem;padding:0 12px}.group{gap:6px}}
