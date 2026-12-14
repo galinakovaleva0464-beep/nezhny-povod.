@@ -101,31 +101,45 @@ function item(n){
  if(n===1)details=sizes.map((x,i)=>row('size'+i,x,'',['1 300 ₽','1 700 ₽','2 300 ₽'][i])).join('')+'<p class="note">Вес зависит от начинки. Простое оформление, надпись и упаковка входят в цену. Сложный рисунок и дополнительный декор оплачиваются отдельно.</p>'
  if(n===5)details=cheese.map((x,i)=>'<div class="line"><span>'+x+'</span><strong>'+['2 600 ₽','2 800 ₽'][i]+'</strong></div>').join('')+'<p>Диаметр 19–20 см, вес около 1,5 кг. Хватит на 8–10 порций.</p>'
  if(n>=2)details+='<p>'+(n===2?'От 6 штук. Минимальный набор — 1 500 ₽. ':'')+'Декор и свежие ягоды оплачиваются отдельно.</p>'
- return heading(products[n])+'<p class="center signature">'+prices[n]+'</p>'+orn+details+(n<2?cta('bake'+n,n===0?'Собрать торт':'Собрать бенто'):cta('ideas','Посмотреть идеи'))
+ return heading(products[n])+'<p class="center signature">'+prices[n]+'</p>'+orn+productCard(n)+details+(n<2?cta('bake'+n,n===0?'Собрать торт':'Собрать бенто'):cta('ideas','Посмотреть идеи'))
 }
 function renderView(k){
+ if(k==='cards')return recipeIndex()
+ if(k.startsWith('recipe'))return recipeDetail(+k.slice(6))
  if(k.startsWith('item'))return item(+k.slice(4))
  switch(k){
- case 'nav':return heading('В гостях у Кренделька')+row(inside.hidden?'inside':'outside',inside.hidden?'Войти в кондитерскую':'Вернуться во двор','home')+row('prices','Десерты и цены','cake')+row('flavors','Книга начинок','book')+row('ideas','Альбом идей','image')+row('about','Обо мне','heart')+row('terms','Как играть','star')+cta()+'<div class="center"><button class="soft" data-go="pause">'+(world.classList.contains('paused')?'Включить анимацию':'Остановить анимацию')+'</button></div>'
+ case 'nav':return heading('В гостях у Кренделька')+row(inside.hidden?'inside':'outside',inside.hidden?'Войти в кондитерскую':'Вернуться во двор','home')+row('prices','Десерты и цены','cake')+row('flavors','Книга начинок','book')+row('works','Мои работы','image')+row('ideas','Альбом идей','star')+row('about','Обо мне','heart')+row('terms','Как играть','star')+cta()+'<div class="center"><button class="soft" data-go="pause">'+(world.classList.contains('paused')?'Включить анимацию':'Остановить анимацию')+'</button></div>'
  case 'prices':return heading('Десерты и цены')+['Торты','Бенто-торты','Капкейки','Трайфлы','Меренговый рулет','Чизкейки'].map((x,i)=>row('item'+i,x,'',prices[i])).join('')+'<p class="note">Здесь можно познакомиться с меню и придумать свой торт. Заявки и оплата в игре недоступны.</p>'+cta()
- case 'terms':return heading('Как играть')+orn+'<h3>Загляни в домик</h3><p>Нажми на Кренделька, чтобы получить подсказку. В альбоме есть шесть готовых идей.</p><h3>Нарисуй свой торт</h3><p>Выбери повод, начинку и форму. Перетаскивай украшения, рисуй кремом и добавляй поздравления.</p><h3>Сделай подарок</h3><p>Нажми «Готово», чтобы сохранить рисунок. А кнопка «Намекнуть на подарок» сделает из него открытку.</p><p class="note">Это игра. Здесь нет отправки заявок или оплаты. Твои фото остаются на устройстве, пока ты сам не поделишься результатом.</p>'+cta()
+ case 'terms':return heading('Как играть')+orn+'<h3>Загляни в домик</h3><p>Нажми на Кренделька, чтобы получить подсказку. В «Моих работах» загляни в раздел «Эскизы». Там шесть готовых идей.</p><h3>Нарисуй свой торт</h3><p>Выбери повод, начинку и форму. Перетаскивай украшения, рисуй кремом и добавляй поздравления.</p><h3>Сделай подарок</h3><p>Нажми «Готово», чтобы сохранить рисунок. А кнопка «Намекнуть на подарок» сделает из него открытку.</p><p class="note">Это игра. Здесь нет отправки заявок или оплаты. Твои фото остаются на устройстве, пока ты сам не поделишься результатом.</p>'+cta()
  case 'about':return heading('Привет, я Галина!')+'<img class="portrait" src="galina.webp" alt="Галина Кожуховская в розовом фартуке с клубничкой">'+'<div class="about"><p>Я Галина Кожуховская, мама в декрете и домашний кондитер из Читы. Пеку на заказ с 2023 года.</p><p>Люблю придумывать торты для близких. Для мамы я испекла целую корзинку с грибами, а на первый день рождения дочки поселила на торте жирафика, львёнка и слоника.</p><p>Пеку с удовольствием, выбираю только качественные продукты. Беру немного заказов, потому что в каждый вкладываю душу.</p></div><p class="signature">Галина Кожуховская ♡</p>'+cta('prices','Выбрать десерт')
- case 'flavors':return heading('Книга начинок')+'<p class="center note">Нажми на название, чтобы попробовать эту начинку в конструкторе.</p>'+tastes.map((x,i)=>(i%7===0?'<h3>От '+(i===0?'2 300':'2 500')+' ₽ за кг</h3>':'')+row('taste'+i,x,'heart')).join('')+'<p class="note">До 2 кг — индивидуальный расчёт. Декор оплачивается отдельно.</p>'
+ case 'flavors':return heading('Книга начинок')+row('cards','Карточки всех вкусов','image')+'<p class="center note">Нажми на вкус с фото, чтобы рассмотреть разрез и узнать состав.</p>'+tastes.map((x,i)=>(i%7===0?'<h3>От '+(i===0?'2 300':'2 500')+' ₽ за кг</h3>':'')+bookRow(x,i)).join('')+'<p class="note">До 2 кг — индивидуальный расчёт. Декор оплачивается отдельно.</p><h3>Стоимость по запросу</h3>'+recipeCards.map((c,i)=>!c.product&&c.taste===undefined?previewRecipe(i):'').join('')
  case 'play':return builder()
- case 'ideas':return heading('Альбом идей')+'<p class="center">Выбери эскиз Кренделька и укрась его по-своему.</p>'+templates()+'<p class="note center">Каждый эскиз можно изменить и сохранить как открытку.</p>'
+ case 'works':return works()
+ case 'photo':return workDetail()
+ case 'ideas':return heading('Альбом идей')+albumTabs('ideas')+'<p class="center">Выбери эскиз Кренделька и укрась его по-своему.</p>'+templates()+'<p class="note center">Каждый эскиз можно изменить и сохранить как открытку.</p>'
  case 'done':return heading('Твой тортик готов!')+'<div class="finished"><canvas width="1140" height="840" id="finished"></canvas><p class="signature">'+esc(tastes[cake.taste])+'</p><p>'+esc(shapes[cake.shape])+' · '+esc(finishes[cake.finish])+'</p></div>'+cta('savePicture','Сохранить эскиз')+ '<button data-go="makeCard" class="outline wide">'+icon('gift')+'Намекнуть на подарок</button><div class="note center" id="resultStatus" role="status"></div><div class="center"><button data-go="edit" class="soft">Вернуться к торту</button></div>'
  }
 }
+let cardScroll=0
 function show(k,back=false){
+ if(current==='cards'&&k.startsWith('recipe'))cardScroll=panel.scrollTop
+ if(k==='cards'&&!back)cardScroll=0
+ if(k!==current&&['cards','works','ideas'].includes(k)&&['cards','works','ideas'].includes(current))back=true
  if(!back){if(panel.open&&current!==k)stack.push(current);else if(!panel.open)stack=[]}
  closeTips()
  current=k
- panel.classList.toggle('albumView',k==='ideas')
+ if(k==='works'&&!back){albumFilter='';lastScroll=0}
+ panel.classList.toggle('albumView',['works','ideas','cards'].includes(k))
+ panel.classList.toggle('photoView',k==='photo')
+ panel.classList.toggle('recipeView',k.startsWith('recipe'))
  panel.classList.toggle('editing',k==='play')
  page.innerHTML=renderView(k)
  $('.back').style.visibility=stack.length?'visible':'hidden'
  if(!panel.open)panel.showModal()
  panel.scrollTop=0;$('.bar .close').focus({preventScroll:true})
+ if(k==='works'||k==='photo')bindAlbum()
+ if(k==='cards')panel.scrollTop=cardScroll
+ if(k.startsWith('recipe'))visitRecipe(+k.slice(6))
  if(k==='play')connectStudio()
  if(k==='ideas'){
   redraw()
@@ -137,6 +151,7 @@ function show(k,back=false){
  if(k==='done')canvasDraw($('#finished'),cake)
 }
 function go(k){
+ if(k==='backToProduct')return $('.back').click()
  if(k!=='hello')closeTips()
  if(k==='inside'||k==='outside')return changeScene(k==='inside')
  if(k==='music')return music()
